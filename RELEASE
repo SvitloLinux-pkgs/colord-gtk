@@ -1,0 +1,51 @@
+colord-gtk Release Notes
+
+1. Write NEWS entries for colord-gtk in the same format as usual.
+
+git shortlog 0.3.0.. | grep -i -v trivial | grep -v Merge > NEWS.new
+
+Version 0.3.1
+~~~~~~~~~~~~~
+Released: 2024-xx-xx
+
+New Features:
+Bugfixes:
+
+2. Commit changes to git:
+
+# MAKE SURE THESE ARE CORRECT
+export release_version="0.3.1"
+git commit -a -m "Release colord-gtk ${release_version}"
+git tag -s -f -m "Release colord-gtk ${release_version}" "${release_version}"
+<wait>
+git push --tags
+git push
+
+3. Generate the tarball:
+
+ninja dist
+
+3a. Generate the additon verification metadata
+
+sha1sum meson-dist/colord-gtk-${release_version}.tar.xz > colord-gtk-${release_version}.tar.xz.sha1
+gpg -b -a meson-dist/colord-gtk-${release_version}.tar.xz
+
+4. Upload tarball:
+
+scp meson-dist/colord-gtk-${release_version}.tar.* hughsient@annarchy.freedesktop.org:/srv/www.freedesktop.org/www/software/colord/releases/
+
+5. Do post release version bump in meson.build
+
+6. Commit changes:
+
+git commit -a -m "trivial: post release version bump"
+git push
+
+8. Send an email to colord@lists.freedesktop.org
+
+colord-gtk is a support library for colord and provides additional functionality that requires GTK+.
+
+See http://www.freedesktop.org/software/colord/ for more details.
+
+Tarballs can be found here:
+http://www.freedesktop.org/software/colord/releases/
